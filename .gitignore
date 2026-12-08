@@ -1,0 +1,6 @@
+# Chinese originals are never published
+originals/
+*.orig.h3c
+__pycache__/
+.DS_Store
+*.tmp
