@@ -1,4 +1,4 @@
-# Chinese originals are never published
+# local scratch folder (originals are published in maps/<slug>/<source-lang>/)
 originals/
 *.orig.h3c
 __pycache__/

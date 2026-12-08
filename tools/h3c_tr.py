@@ -226,7 +226,9 @@ def cmd_status(a):
         title = m['title'] + (f' ({m["original_title"]})' if m.get('original_title') else '')
         cells = []
         for c in order:
-            if c == m['source']: cells.append('original' + ('' if m.get('original_hosted') else ' (not hosted)'))
+            if c == m['source']:
+                cells.append(f'[original](maps/{slug}/{c}/)' if glob.glob(os.path.join(root, 'maps', slug, c, '*.h3[cm]'))
+                             else 'original (not hosted)')
             elif cov.get(c, 0) >= 1: cells.append(f'[✔](maps/{slug}/{c}/)')
             elif c in cov: cells.append(f'{cov[c]:.0%} done')
             else: cells.append('')
