@@ -220,8 +220,8 @@ def cmd_status(a):
         langs |= set(cov) | {m['source']}
         rows.append((os.path.basename(d), m, cov))
     order = [c for c in LANGS if c in langs]
-    lines = ['| Map | Type | Author | ' + ' | '.join(lang(c)[0] for c in order) + ' |',
-             '|' + '---|' * (3 + len(order))]
+    lines = ['| Map | Type | Version | Author | ' + ' | '.join(lang(c)[0] for c in order) + ' |',
+             '|' + '---|' * (4 + len(order))]
     for slug, m, cov in rows:
         title = m['title'] + (f' ({m["original_title"]})' if m.get('original_title') else '')
         cells = []
@@ -230,7 +230,8 @@ def cmd_status(a):
             elif cov.get(c, 0) >= 1: cells.append(f'[✔](maps/{slug}/{c}/)')
             elif c in cov: cells.append(f'{cov[c]:.0%} done')
             else: cells.append('')
-        lines.append(f'| [{title}](maps/{slug}/) | {m["type"]} | {m.get("author", "unknown")} | ' + ' | '.join(cells) + ' |')
+        lines.append(f'| [{title}](maps/{slug}/) | {m["type"]} | {m.get("format", "")} | {m.get("author", "unknown")} | '
+                     + ' | '.join(cells) + ' |')
     table = '\n'.join(lines)
     print(table)
     if a.readme:

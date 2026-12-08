@@ -9,9 +9,9 @@ Many people can read a foreign language well enough, but a big campaign or a sto
 ## Maps
 
 <!-- maps -->
-| Map | Type | Author | English | Русский | 中文 |
-|---|---|---|---|---|---|
-| [Chronicles of Wandering Swordsman (萍踪侠影录)](maps/wandering-swordsman/) | Campaign (4) | 大耳老师 (unconfirmed) | [✔](maps/wandering-swordsman/en/) | [✔](maps/wandering-swordsman/ru/) | original (not hosted) |
+| Map | Type | Version | Author | English | Русский | 中文 |
+|---|---|---|---|---|---|---|
+| [Chronicles of Wandering Swordsman (萍踪侠影录)](maps/wandering-swordsman/) | Campaign (4) | SoD | 大耳老师 (unconfirmed) | [✔](maps/wandering-swordsman/en/) | [✔](maps/wandering-swordsman/ru/) | original (not hosted) |
 <!-- /maps -->
 
 Ready-made zips are in [Releases](../../releases).
@@ -45,7 +45,7 @@ python3 ../../tools/h3c_tr.py extract ORIG/*.h3m --src en --lang ru # creates st
 python3 ../../tools/h3c_tr.py build   ORIG/*.h3m --src en --lang ru # writes ru/*.h3m
 python3 ../../tools/h3c_tr.py check   ORIG/*.h3m --src en --lang ru # proves only the text changed
 ```
-Then add a `map.json` (title, type, `source` language, author) and run `python3 tools/h3c_tr.py status --readme README.md` to refresh the table above.
+Then add a `map.json` (title, type, `format` such as `SoD` or `HotA`, `source` language, author) and run `python3 tools/h3c_tr.py status --readme README.md` to refresh the table above.
 
 Translation files are keyed by the original line. A new target language is just another `strings.<lang>.json`, and you can translate from whichever existing translation you read best.
 
