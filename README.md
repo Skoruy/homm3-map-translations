@@ -27,11 +27,22 @@ You need *Shadow of Death* or later (Complete, HD Edition, Horn of the Abyss). T
 - Chinese maps need a Chinese (GBK) install.
 
 ## Requests and fixes
-- **Want a map translated?** Open an issue with a link and the languages you want, or translate it yourself with AI (below).
+- **Want a map translated?** Open an issue with a link and the languages you want, or translate it yourself, with AI or by hand ([Translate a map](#translate-a-map)).
 - **Bad line or typo?** Every map folder has `strings.<lang>.json` (original line → translation), so a fix is a one-line edit. Issues and PRs are welcome.
 
-## Translate a new map with AI
-Give this prompt to an AI coding agent that can run commands and use GitHub (Claude Code, Codex, Cursor and the like). Fill in the first three lines.
+## Translate a map
+[`tools/h3c_tr.py`](tools/h3c_tr.py) replaces the text in `.h3c` campaigns and `.h3m` maps and leaves every other byte as it was. It needs only Python 3, with no dependencies, and it has been tested on 492 maps and campaigns (RoE, SoD, HotA).
+
+| Path | What |
+|---|---|
+| `maps/<slug>/<src>/` | the original files, unchanged |
+| `maps/<slug>/<lang>/` | the translated files, one folder per language |
+| `maps/<slug>/strings.<lang>.json` | original line → translation |
+| `maps/<slug>/map.json`, `README.md` | title, type, game version, author; story and credits |
+| `tools/h3c_tr.py` | the tool |
+
+### Quickstart with an AI agent
+Open Claude Code, or another coding agent that can run commands and use GitHub, and paste this prompt with the first three lines filled in:
 
 ```text
 Map file or link: <path or URL of the .h3m / .h3c>
@@ -48,11 +59,35 @@ and open a pull request. Tell me the PR link and anything you were unsure about.
 
 Before you start, find out who made the map, so they can be credited. Pull requests are reviewed before merging.
 
+### Quickstart by hand
+Here a Chinese (`zh`) map is translated into Russian (`ru`):
+
+```sh
+git clone https://github.com/Skoruy/homm3-map-translations && cd homm3-map-translations
+mkdir -p maps/<slug>/zh && cp /path/to/original.h3m maps/<slug>/zh/ && cd maps/<slug>
+python3 ../../tools/h3c_tr.py scan    zh/* --src zh -v         # preview what will be picked up as text
+python3 ../../tools/h3c_tr.py extract zh/* --src zh --lang ru  # creates strings.ru.json, values empty
+# translate the values in strings.ru.json (leave anything that is not real text empty)
+python3 ../../tools/h3c_tr.py build   zh/* --src zh --lang ru  # writes ru/*.h3m
+python3 ../../tools/h3c_tr.py check   zh/* --src zh --lang ru  # proves only the text changed
+```
+
+Then add a `map.json` (title, type, `format` such as `SoD` or `HotA`, `source` language, author) and a `README.md` for the map, run `python3 tools/h3c_tr.py status --readme README.md` from the repository root to refresh the table above, and open a pull request.
+
+- Translation files are keyed by the original line. A new target language is just another `strings.<lang>.json`, and you can translate from whichever existing translation you read best.
+- Keep the game's markup: `{...}` is yellow highlight, and `@...@` tags must stay.
+- Supported languages: `en de fr es it pt pl cs hu ru uk bg zh zh-TW ja ko`. Adding one is one line in `LANGS`.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the full rules for translators, the `map.json` format, the batch helpers for big maps, and how to add a language.
+
+### How it works
+- A `.h3c` is several gzip blocks joined together: the campaign header, then one `.h3m` per scenario.
+- Every text field is stored as a `uint32` length followed by the bytes, and the game reads the file straight through with no offset tables. So a string can be replaced with one of any length, as long as its length prefix is updated.
+- Text is found by heuristic: a plausible length prefix whose bytes decode in the source language's code page and read like text in its script. Resource names (`*.def` sprites, embedded `*.h3m` names) are never touched.
+- For alphabetic sources, random bytes can occasionally pass for a short word. `extract` only collects candidates, untranslated entries are left as they are, and `check` lists any short or odd source string that got a translation.
+
 ## Credits and rights
 Every map belongs to its creator. This is an unofficial, non-commercial fan library: originals are stored unchanged, translations change only the text, and creators are credited on each map page. **Map authors:** if you want your map credited differently or removed, open an issue and it will be done.
-
-## The tool
-[`tools/h3c_tr.py`](tools/h3c_tr.py) (Python 3, no dependencies) replaces the text in `.h3c` campaigns and `.h3m` maps and leaves every other byte as it was. The full workflow, the rules for translators and how the tool works are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
@@ -68,7 +103,7 @@ Every map belongs to its creator. This is an unofficial, non-commercial fan libr
 
 Для русских карт нужна русская версия игры (CP1251).
 
-Хотите перевод карты или нашли опечатку? Создайте issue. Можно перевести карту и самому, с помощью ИИ: готовый промт в разделе [Translate a new map with AI](#translate-a-new-map-with-ai). Авторы карт: если хотите изменить подпись или убрать карту, создайте issue, и это будет сделано.
+Хотите перевод карты или нашли опечатку? Создайте issue. Можно перевести карту и самому, с помощью ИИ: готовый промт в разделе [Quickstart with an AI agent](#quickstart-with-an-ai-agent). Авторы карт: если хотите изменить подпись или убрать карту, создайте issue, и это будет сделано.
 
 ## 中文
 
@@ -82,4 +117,4 @@ Every map belongs to its creator. This is an unofficial, non-commercial fan libr
 
 中文地图需要中文版游戏（GBK）。
 
-想翻译某张地图，或发现错误？欢迎提交 issue。也可以用 AI 自己翻译，提示词见 [Translate a new map with AI](#translate-a-new-map-with-ai)。原作者如希望更改署名或删除地图，请提交 issue，我们会立即处理。
+想翻译某张地图，或发现错误？欢迎提交 issue。也可以用 AI 自己翻译，提示词见 [Quickstart with an AI agent](#quickstart-with-an-ai-agent)。原作者如希望更改署名或删除地图，请提交 issue，我们会立即处理。
