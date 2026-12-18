@@ -12,6 +12,7 @@ Many people can read a foreign language well enough, but a big campaign or a sto
 | Map | Type | Version | Author | English | Русский | 中文 |
 |---|---|---|---|---|---|---|
 | [Crapcore](maps/crapcore/) | Single map (G, 252×252, two levels) | HotA | unknown (contact in the map's text) | [original](maps/crapcore/en/) | [✔](maps/crapcore/ru/) |  |
+| [Noble Nemesis](maps/noble-nemesis/) | Single map (G, 252×252, two levels) | HotA | unknown | [original](maps/noble-nemesis/en/) | [✔](maps/noble-nemesis/ru/) |  |
 | [Chronicles of Wandering Swordsman (萍踪侠影录)](maps/wandering-swordsman/) | Campaign (4) | SoD | 大耳老师 (unconfirmed) | [✔](maps/wandering-swordsman/en/) | [✔](maps/wandering-swordsman/ru/) | [original](maps/wandering-swordsman/zh/) |
 <!-- /maps -->
 
